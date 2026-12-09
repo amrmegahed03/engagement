@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>Amr &amp; Noreen · Engagement</title>
-<meta name="description" content="You're invited to the engagement of Amr & Noreen — 25 December 2026, 8:00 PM.">
+<meta name="description" content="Join us for our engagement outing at Gatz, New Cairo — 25 December 2026, 8:00 PM.">
 <meta property="og:title" content="Amr & Noreen · Engagement">
 <meta property="og:description" content="Thursday, 25 December 2026 · 8:00 PM — please let us know if you're coming.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,6 +41,12 @@ h1 .amp{color:var(--gold);font-size:.8em;padding:0 .12em}
 .when .side{font-size:15px;letter-spacing:.05em;color:var(--ink);border-block:1px solid var(--gold);padding:8px 0;white-space:nowrap}
 .when .day{font:400 56px/1 "Pinyon Script",cursive;color:var(--gold)}
 .when .day small{display:block;font:500 13px/1.4 "Jost",sans-serif;color:var(--soft);letter-spacing:.04em}
+.place{margin:0 0 18px;line-height:1.2}
+.place span{display:block;font-size:13px;color:var(--soft)}
+.place b{display:block;font:400 44px/1.1 "Pinyon Script",cursive;color:var(--ink)}
+.place small{display:block;font-size:15px;color:var(--soft);letter-spacing:.04em}
+.fee{display:table;margin:0 auto 20px;padding:6px 16px;border-radius:999px;background:rgba(199,154,75,.14);color:var(--ink);font-size:15px}
+.fee b{font-weight:500;white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px "Jost",sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--gold);transition:background .2s,color .2s}
 .btn.line{background:transparent;color:var(--ink)}
 .btn.line:hover{background:var(--gold);color:#fff}
@@ -62,9 +69,9 @@ h1 .amp{color:var(--gold);font-size:.8em;padding:0 .12em}
     <path d="M98 6l2.6 7.4L108 16l-7.4 2.6L98 26l-2.6-7.4L88 16l7.4-2.6z" fill="#e9cf94"/>
     <path d="M118 22l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3z" fill="#e9cf94"/>
   </svg>
-  <p class="lead">Together with their families</p>
+  <p class="lead">We're engaged, and we're celebrating!</p>
   <h1>Amr<span class="amp">&amp;</span>Noreen</h1>
-  <p class="sub">would love you to join them as they celebrate their engagement</p>
+  <p class="sub">We would love you to join us for our engagement outing</p>
   <svg class="rule" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h48M72 7h48" stroke="#c79a4b"/><path d="M60 1l3 6-3 6-3-6z" fill="#c79a4b"/></svg>
 
   <div class="when">
@@ -72,6 +79,10 @@ h1 .amp{color:var(--gold);font-size:.8em;padding:0 .12em}
     <div class="day">25<small>December 2026</small></div>
     <div class="side">8:00 PM</div>
   </div>
+
+  <p class="place"><span>at</span><b>Gatz</b><small>New Cairo</small></p>
+
+  <p class="fee">Minimum charge <b>EGP 1,000</b> per person</p>
 
   <a class="btn line" href="https://maps.app.goo.gl/CHX1e15WmQ57VkLu8" target="_blank" rel="noopener">
     <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
@@ -128,13 +139,12 @@ input[type=text]{width:100%;min-height:48px;padding:0 14px;font:16px "Jost",sans
         </div>
       </div>
       <div id="guests-wrap">
-        <span class="lbl" id="g-l">How many people in total?</span>
-        <div class="step" role="group" aria-labelledby="g-l">
-          <button type="button" id="minus" aria-label="Fewer people">−</button>
-          <output id="guests" aria-live="polite">1</output>
-          <button type="button" id="plus" aria-label="More people">+</button>
+        <span class="lbl" id="g-l">Are you bringing a plus one?</span>
+        <div class="choice" role="radiogroup" aria-labelledby="g-l">
+          <input type="radio" name="plus" id="plus-n" value="1" checked><label for="plus-n">No, just me</label>
+          <input type="radio" name="plus" id="plus-y" value="2"><label for="plus-y">Yes, +1</label>
         </div>
-        <p class="hint">Count yourself too: 1 means just you.</p>
+        <p class="hint">The EGP 1,000 minimum charge applies to each person.</p>
       </div>
       <button class="btn send" type="submit" id="send">Send my reply</button>
       <p class="msg" id="msg" role="status"></p>
@@ -176,15 +186,10 @@ input[type=text]{width:100%;min-height:48px;padding:0 14px;font:16px "Jost",sans
   let gid = store.get("rsvp-id");
   if (!gid) { gid = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.set("rsvp-id", gid); }
 
-  let count = 1;
+  const getCount = () => document.getElementById("plus-y").checked ? 2 : 1;
   const setCount = n => {
-    count = Math.min(MAX, Math.max(1, n));
-    $("guests").textContent = count;
-    $("minus").disabled = count <= 1;
-    $("plus").disabled = count >= MAX;
+    document.getElementById(n >= 2 ? "plus-y" : "plus-n").checked = true;
   };
-  $("minus").addEventListener("click", () => setCount(count - 1));
-  $("plus").addEventListener("click", () => setCount(count + 1));
 
   const att = () => (document.querySelector('input[name=att]:checked') || {}).value || "";
   const syncGuests = () => $("guests-wrap").classList.toggle("hide", att() === "No");
@@ -197,7 +202,7 @@ input[type=text]{width:100%;min-height:48px;padding:0 14px;font:16px "Jost",sans
     $("done").style.display = "block";
     if (r.attending === "Yes") {
       $("done-h").textContent = "See you there!";
-      $("done-t").textContent = r.name + ", we've saved your reply: " + r.guests + (r.guests === 1 ? " person" : " people") + " coming.";
+      $("done-t").textContent = r.name + ", we've saved your reply: " + (r.guests >= 2 ? "you plus one." : "just you.");
     } else {
       $("done-h").textContent = "You'll be missed";
       $("done-t").textContent = "Thank you for letting us know, " + r.name + ".";
@@ -213,7 +218,7 @@ input[type=text]{width:100%;min-height:48px;padding:0 14px;font:16px "Jost",sans
     setCount(prev.guests || 1);
     syncGuests();
     showDone(prev);
-  } else setCount(1);
+  }
 
   $("edit").addEventListener("click", () => {
     $("done").style.display = "none";
@@ -228,9 +233,9 @@ input[type=text]{width:100%;min-height:48px;padding:0 14px;font:16px "Jost",sans
     const a = att();
     if (!name) { msg("Please write your name.", "err"); $("name").focus(); return; }
     if (!a) { msg("Please choose whether you're coming.", "err"); return; }
-    if (!SCRIPT_URL.startsWith("https://")) { msg("RSVP isn't connected yet. Please send your reply to Amr directly.", "err"); return; }
+    if (!SCRIPT_URL.startsWith("https://")) { msg("RSVP isn't connected yet. Please send your reply to me directly.", "err"); return; }
 
-    const reply = { id: gid, name, attending: a, guests: a === "Yes" ? count : 0 };
+    const reply = { id: gid, name, attending: a, guests: a === "Yes" ? getCount() : 0 };
     $("send").disabled = true;
     msg("Sending…");
     try {
